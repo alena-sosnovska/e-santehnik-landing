@@ -1,0 +1,57 @@
+.button {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: 1px solid #c558ff;
+  border-radius: 10px;
+  background: linear-gradient(105deg, #8200e8 0%, #c24cf5 75%, #e8a4ff 100%);
+  box-shadow: 0 0 18px rgb(161 32 255 / 28%);
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  transition:
+    filter 160ms ease,
+    border-color 160ms ease;
+}
+
+.button:hover {
+  filter: brightness(1.15);
+  border: 2px solid #8200e8;
+}
+
+.button:focus-visible {
+  outline: 2px solid #e8a4ff;
+  outline-offset: 3px;
+}
+
+.hero {
+  position: absolute;
+  z-index: 1;
+  bottom: 8px;
+  left: 50%;
+  width: min(248px, calc(100% - 32px));
+  transform: translateX(-50%);
+}
+
+@media (min-width: 768px) and (max-width: 1255px) {
+  .hero {
+    bottom: 16px;
+    width: 320px;
+  }
+}
+
+@media (min-width: 1256px) {
+  .hero {
+    bottom: 16px;
+    left: 0;
+    width: 280px;
+    transform: none;
+  }
+}
+

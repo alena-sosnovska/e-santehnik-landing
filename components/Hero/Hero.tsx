@@ -1,14 +1,38 @@
-import Image from "next/image";
-import styles from "./Hero.module.css";
+'use client';
+
+import Image from 'next/image';
+import styles from './Hero.module.css';
+import Button from '../UI/Button/Button';
+import { useState } from 'react';
+import ModalForm from '../ModalForm/ModalForm';
 
 const navigation = [
-  { label: <>НАШІ<br />ПОСЛУГИ</>, href: "#services" },
-  { label: "ФОТО", href: "#gallery" },
-  { label: <>ПИТАННЯ —<br />ВІДПОВІДІ</>, href: "#faq" },
-  { label: "ВІДГУКИ", href: "#reviews" },
+  {
+    label: (
+      <>
+        НАШІ
+        <br />
+        ПОСЛУГИ
+      </>
+    ),
+    href: '#services',
+  },
+  { label: 'ФОТО', href: '#gallery' },
+  {
+    label: (
+      <>
+        ПИТАННЯ —<br />
+        ВІДПОВІДІ
+      </>
+    ),
+    href: '#faq',
+  },
+  { label: 'ВІДГУКИ', href: '#reviews' },
 ];
 
 export default function Hero() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.content}>
@@ -39,15 +63,18 @@ export default function Hero() {
         <div className={styles.visual}>
           <Image
             className={styles.image}
-            src="/images/img-1.jpg"
-            alt="Мастер-сантехник с инструментом"
-            width={560}
-            height={500}
+            src="/images/santehnik.png"
+            alt="Santehnik"
+            width={1170}
+            height={1280}
+            sizes="(min-width: 1256px) 540px, (min-width: 900px) 43vw, 280px"
             priority
           />
-          <button className={styles.button} >
+          <Button variant="hero" onClick={() => setIsOpen(true)}>
             ЗАЛИШИТИ ЗАЯВКУ
-          </button>
+          </Button>
+
+          {isOpen && <ModalForm onClose={() => setIsOpen(false)} />}
         </div>
 
         <h1 className={styles.title} id="hero-title">

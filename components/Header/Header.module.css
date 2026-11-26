@@ -3,7 +3,7 @@
   z-index: 1;
   width: min(100%, 1256px);
   margin: 0 auto;
-  padding: 22px 20px 12px;
+  padding: 14px 14px 8px;
 }
 
 .content {
@@ -12,7 +12,7 @@
   min-height: 40px;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
   margin: 0 auto;
 }
 
@@ -25,14 +25,21 @@
   -webkit-text-fill-color: transparent;
   font-size: 15px;
   font-weight: 800;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   white-space: nowrap;
 }
 
 .contacts {
   display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.contactTop {
+  display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 7px;
 }
 
 .phone {
@@ -45,13 +52,13 @@
 .socials {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
 }
 
 .socialLink {
   display: grid;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   place-items: center;
 }
 
@@ -60,33 +67,140 @@
   height: 100%;
 }
 
-@media (min-width: 480px) {
-  .header {
-    padding: 30px 32px 16px;
-  }
+.burger {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgb(96 211 236 / 45%);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
 
+@media (max-width: 767px) {
   .content {
-    gap: 24px;
+    position: relative;
+    display: block;
+    min-height: 40px;
   }
 
   .logo {
-    font-size: 19px;
-    letter-spacing: 0.2em;
+    position: absolute;
+    top: 11px;
+    left: 0;
   }
 
   .contacts {
+    display: none;
+  }
+
+  .burger {
+    position: absolute;
+    top: 5px;
+    right: 0;
+  }
+}
+
+.burger span {
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: #60d3ec;
+}
+
+.burger:hover,
+.burger:focus-visible,
+.logo:hover,
+.logo:focus-visible {
+  color: #c24cf5;
+  -webkit-text-fill-color: #c24cf5;
+}
+
+.burger:hover span,
+.burger:focus-visible span,
+.burger[aria-expanded='true'] span {
+  background: #c24cf5;
+}
+
+@media (max-width: 375px) {
+  .header {
+    padding-inline: 10px;
+  }
+
+  .content {
+    gap: 4px;
+  }
+
+  .logo {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .phone {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  .contactTop {
+    gap: 4px;
+  }
+
+  .burger {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1255px) {
+  .header {
+    padding: 28px 32px 14px;
+  }
+
+  .burger {
+    display: none;
+  }
+
+  .logo {
+    font-size: 20px;
+    letter-spacing: 0.18em;
+  }
+
+  .contacts {
+    flex-direction: row;
+    align-items: center;
     gap: 18px;
+  }
+
+  .contactTop {
+    gap: 0;
   }
 
   .phone {
     font-size: 13px;
     letter-spacing: 0.16em;
   }
+
+  .socials {
+    gap: 8px;
+  }
+
+  .socialLink {
+    width: 32px;
+    height: 32px;
+  }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1256px) {
   .header {
     padding: 40px 44px 12px;
+  }
+
+  .burger {
+    display: none;
   }
 
   .logo {
@@ -95,7 +209,13 @@
   }
 
   .contacts {
+    flex-direction: row;
+    align-items: center;
     gap: 36px;
+  }
+
+  .contactTop {
+    gap: 0;
   }
 
   .phone {

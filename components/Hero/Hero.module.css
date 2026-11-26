@@ -35,7 +35,7 @@
   position: relative;
   order: 1;
   width: 100%;
-  height: clamp(250px, 73vw, 390px);
+  height: clamp(230px, 68vw, 350px);
 }
 
 .image {
@@ -43,31 +43,11 @@
   z-index: 0;
   bottom: 0;
   left: 50%;
-  width: 100%;
-  height: auto;
+  width: min(72%, 280px);
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
   transform: translateX(-50%);
-  mix-blend-mode: screen;
-}
-
-.button {
-  position: absolute;
-  z-index: 1;
-  bottom: 8px;
-  left: 0;
-  display: grid;
-  width: min(100%, 280px);
-  min-height: 46px;
-  place-items: center;
-  border: 1px solid #c558ff;
-  border-radius: 10px;
-  background: linear-gradient(105deg, #8200e8 0%, #c24cf5 75%, #e8a4ff 100%);
-  box-shadow: 0 0 18px rgb(161 32 255 / 28%);
-  color: #fff;
-  font-family: var(--font-montserrat), sans-serif;
-  font-size: 14px;
-  font-weight: 800;
-  text-align: center;
-  transition: filter 160ms ease;
 }
 
 .navigation {
@@ -122,26 +102,72 @@
 }
 
 @media (hover: hover) {
-  .button:hover {
-    filter: brightness(1.15);
-  }
-
   .navigation a:hover {
     color: #c24cf5;
   }
 }
 
-@media (min-width: 600px) {
+@media (max-width: 767px) {
+  .hero {
+    padding: 8px 14px 18px;
+  }
+
+  .content {
+    gap: 10px;
+  }
+
+  .title {
+    max-width: 100%;
+    font-size: clamp(27px, 8.5vw, 42px);
+    line-height: 1.24;
+  }
+
+  .visual {
+    height: clamp(350px, 112vw, 430px);
+  }
+
+  .image {
+    bottom: 62px;
+    width: min(82%, 310px);
+    height: calc(100% - 62px);
+  }
+
+  .navigation {
+    display: none;
+  }
+
+  .ring {
+    top: 4%;
+    right: 1%;
+    width: 46px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1255px) {
   .hero {
     padding: 18px 32px 32px;
   }
 
   .content {
-    gap: 24px;
+    gap: 14px;
+  }
+
+  .title {
+    width: 100%;
+    max-width: 820px;
+    align-self: center;
+    font-size: clamp(44px, 5.8vw, 64px);
+    line-height: 1.18;
   }
 
   .visual {
-    height: min(56vw, 500px);
+    height: clamp(420px, 48vw, 500px);
+  }
+
+  .image {
+    width: min(64%, 420px);
+    height: 100%;
+    object-fit: contain;
   }
 
   .ring {
@@ -157,11 +183,6 @@
     transform: rotate(-56deg);
   }
 
-  .button {
-    bottom: 16px;
-    width: 280px;
-  }
-
   .navigation {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
@@ -172,7 +193,7 @@
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1256px) {
   .hero {
     padding: 0 44px 28px;
   }
@@ -195,9 +216,9 @@
   }
 
   .image {
-    left: 56%;
-    width: 125%;
-    transform: translateX(-50%);
+    left: 50%;
+    width: 100%;
+    height: auto;
   }
 
   .title {
@@ -233,7 +254,7 @@
     top: 68%;
     right: 0;
     width: 128px;
-     transform: rotate(-56deg);
+    transform: rotate(-56deg);
   }
 
   .cylinder {
