@@ -41,7 +41,7 @@
 
 @media (min-width: 768px) and (max-width: 1255px) {
   .hero {
-    bottom: 16px;
+    bottom: 20px;
     width: 320px;
   }
 }
@@ -54,4 +54,3 @@
     transform: none;
   }
 }
-

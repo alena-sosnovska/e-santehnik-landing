@@ -1,40 +1,27 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import styles from './Header.module.css';
 import BurgerMenu from '../BurgerMenu/BurgerMenu';
 
+const viberNumber = process.env.NEXT_PUBLIC_VIBER_NUMBER;
+const telegramUrl = process.env.NEXT_PUBLIC_TELEGRAM_URL;
 const socialLinks = [
   {
     name: 'Viber',
-    href: 'viber://chat?number=%2B380974614447',
+    href: `viber://chat?number=${encodeURIComponent(viberNumber ?? '')}`,
     icon: 'icon-viber',
   },
   {
     name: 'Telegram',
-    href: 'https://t.me/',
+    href: telegramUrl ?? '',
     icon: 'icon-telegram',
   },
 ];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  useEffect(() => {
-    if (!isMenuOpen) return;
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMenuOpen(false);
-    };
-
-    document.addEventListener('keydown', handleEscape);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', handleEscape);
-      document.body.style.overflow = '';
-    };
-  }, [isMenuOpen]);
 
   return (
     <header className={styles.header}>
@@ -79,7 +66,7 @@ export default function Header() {
         </div>
       </div>
 
-      <BurgerMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+      {isMenuOpen && <BurgerMenu isMenuOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />}
     </header>
   );
 }

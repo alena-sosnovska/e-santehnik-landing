@@ -1,103 +1,105 @@
 .mobileMenu {
   position: fixed;
-  z-index: 100;
+  z-index: 20;
   inset: 0;
-  display: flex;
-  justify-content: flex-end;
-  min-height: 100dvh;
-  background: rgb(3 0 20 / 68%);
-  backdrop-filter: blur(3px);
+  display: grid;
+  overflow-y: auto;
+  place-items: center;
+  padding: 24px 16px;
+  background: rgb(4 0 24 / 100%);
+  backdrop-filter: blur(5px);
 }
 
 .mobileMenuPanel {
-  width: min(320px, 88vw);
-  height: 100dvh;
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  padding: 18px 16px 24px;
-  box-shadow: -18px 0 50px rgb(0 0 0 / 38%);
+  padding: 76px 24px 32px;
   background:
-    radial-gradient(circle at 88% 22%, rgb(194 76 245 / 14%), transparent 22%),
-    linear-gradient(145deg, rgb(8 0 37 / 98%), rgb(13 8 62 / 98%) 58%, rgb(8 0 37 / 98%));
-}
-
-.mobileMenuHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.mobileMenuLogo {
-  font-family: var(--font-montserrat), sans-serif;
-  color: #60d3ec;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  background: linear-gradient(90deg, #42c8f5 0%, #f0b4ff 85%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  white-space: nowrap;
-  transition: -webkit-text-fill-color 160ms ease;
+    radial-gradient(circle at 88% 22%, rgba(194, 76, 245, 0.14), transparent 35%),
+    linear-gradient(145deg, #080325 0%, #130b42 58%, #080325 100%);
 }
 
 .closeMenu {
-  display: inline-flex;
-  width: 38px;
-  height: 38px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgb(96 211 236 / 45%);
-  border-radius: 8px;
-  background: rgb(8 0 37 / 35%);
-  color: #f5f4ff;
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8200e8;
   cursor: pointer;
-  padding: 7px;
-  transition: color 160ms ease, border-color 160ms ease;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
 }
 
-.closeMenu svg {
-  width: 24px;
-  height: 24px;
+.closeMenuIcon {
+  width: 28px;
+  height: 28px;
   fill: currentColor;
+}
+
+.closeMenu:hover {
+  color: #d65aff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.closeMenu:focus-visible {
+  outline: 2px solid #c24cf5;
+  outline-offset: 3px;
 }
 
 .mobileMenuContacts {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  margin-top: clamp(46px, 10vh, 90px);
+  gap: 18px;
+
+  margin-top: 10px;
 }
 
 .mobileMenuPhone {
   color: #60d3ec;
   font-size: clamp(18px, 5vw, 24px);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  text-decoration: none;
   white-space: nowrap;
-  transition: color 160ms ease;
 }
 
 .mobileMenuSocials {
   display: flex;
+  justify-content: center;
   gap: 12px;
 }
 
 .mobileMenuSocialLink {
   display: flex;
-  min-width: 112px;
-  min-height: 48px;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1px solid rgb(96 211 236 / 35%);
+  min-width: 112px;
+  min-height: 48px;
+  box-sizing: border-box;
+  border: 1px solid rgba(96, 211, 236, 0.35);
   border-radius: 10px;
-  color: #f5f4ff;
+  color: #ffffff;
   font-size: 12px;
   font-weight: 700;
-  transition: color 160ms ease, border-color 160ms ease;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
 }
 
 .mobileMenuSocialLink svg {
@@ -105,42 +107,32 @@
   height: 28px;
 }
 
+.mobileMenuSocialLink:hover {
+  border-color: #c24cf5;
+}
+
 .mobileNavigation {
   display: grid;
-  width: min(420px, 100%);
-  gap: 0;
-  align-self: center;
-  margin-top: clamp(42px, 9vh, 82px);
-  border-top: 1px solid rgb(96 211 236 / 22%);
+  width: 100%;
+  margin: auto 0;
+  border-top: 1px solid rgba(96, 211, 236, 0.22);
 }
 
 .mobileNavigation a {
-  padding: 18px 8px;
-  border-bottom: 1px solid rgb(96 211 236 / 22%);
+  padding: 22px 8px;
+  border-bottom: 1px solid rgba(96, 211, 236, 0.22);
   color: #f5f4ff;
   font-family: var(--font-montserrat), sans-serif;
   font-size: clamp(15px, 4.5vw, 20px);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-align: center;
-  transition: color 160ms ease;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
 }
 
-.mobileMenu a:hover,
-.mobileMenu a:focus-visible,
-.closeMenu:hover,
-.closeMenu:focus-visible {
+.mobileNavigation a:hover,
+.mobileNavigation a:focus-visible {
   color: #c24cf5;
-}
-
-.mobileMenuLogo:hover,
-.mobileMenuLogo:focus-visible {
-  -webkit-text-fill-color: #c24cf5;
-}
-
-.mobileMenuSocialLink:hover,
-.mobileMenuSocialLink:focus-visible,
-.closeMenu:hover,
-.closeMenu:focus-visible {
-  border-color: #c24cf5;
 }

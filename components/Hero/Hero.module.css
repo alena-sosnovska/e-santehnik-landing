@@ -1,16 +1,16 @@
 .hero {
   position: relative;
-  width: min(100%, 1256px);
+  width: 100%;
   margin: 0 auto;
-  padding: 12px 20px 24px;
+  padding: 8px 14px 18px;
 }
 
 .content {
   position: relative;
   display: flex;
-  width: min(100%, 1168px);
+  width: 100%;
   flex-direction: column;
-  gap: 18px;
+  gap: 10px;
   margin: 0 auto;
 }
 
@@ -18,12 +18,13 @@
   position: relative;
   z-index: 2;
   order: 0;
+  max-width: 100%;
   font-family: var(--font-montserrat), sans-serif;
   color: #f5f4ff;
-  font-size: clamp(30px, 8.5vw, 46px);
+  font-size: clamp(27px, 8.5vw, 42px);
+  line-height: 1.24;
   font-weight: 300;
   letter-spacing: 0.055em;
-  line-height: 1.28;
   text-align: center;
 }
 
@@ -35,48 +36,24 @@
   position: relative;
   order: 1;
   width: 100%;
-  height: clamp(230px, 68vw, 350px);
+  height: clamp(350px, 112vw, 430px);
 }
 
 .image {
   position: absolute;
   z-index: 0;
-  bottom: 0;
   left: 50%;
-  width: min(72%, 280px);
-  height: 100%;
+  bottom: 62px;
+  width: min(82%, 310px);
+  height: calc(100% - 62px);
   object-fit: contain;
   object-position: center bottom;
   transform: translateX(-50%);
 }
 
 .navigation {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  order: 2;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 12px;
-  padding-top: 6px;
+  display: none;
 }
-
-.navigation a {
-  color: #f5f4ff;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  line-height: 1.2;
-  text-align: center;
-  transition: color 160ms ease;
-}
-
-.navigation a:focus-visible {
-  border-radius: 2px;
-  outline: 2px solid #c24cf5;
-  outline-offset: 5px;
-  color: #c24cf5;
-}
-
 .decorations {
   position: absolute;
   z-index: 1;
@@ -91,9 +68,9 @@
 }
 
 .ring {
-  top: 3%;
-  right: 3%;
-  width: 54px;
+  top: 4%;
+  right: 1%;
+  width: 46px;
 }
 
 .disk,
@@ -104,42 +81,6 @@
 @media (hover: hover) {
   .navigation a:hover {
     color: #c24cf5;
-  }
-}
-
-@media (max-width: 767px) {
-  .hero {
-    padding: 8px 14px 18px;
-  }
-
-  .content {
-    gap: 10px;
-  }
-
-  .title {
-    max-width: 100%;
-    font-size: clamp(27px, 8.5vw, 42px);
-    line-height: 1.24;
-  }
-
-  .visual {
-    height: clamp(350px, 112vw, 430px);
-  }
-
-  .image {
-    bottom: 62px;
-    width: min(82%, 310px);
-    height: calc(100% - 62px);
-  }
-
-  .navigation {
-    display: none;
-  }
-
-  .ring {
-    top: 4%;
-    right: 1%;
-    width: 46px;
   }
 }
 
@@ -158,19 +99,50 @@
     align-self: center;
     font-size: clamp(44px, 5.8vw, 64px);
     line-height: 1.18;
+    transform: translateY(-30px);
   }
 
   .visual {
-    height: clamp(420px, 48vw, 500px);
+    height: clamp(300px, 42vw, 380px);
+    transform: translateY(-30px);
   }
 
   .image {
     width: min(64%, 420px);
     height: 100%;
     object-fit: contain;
+    bottom: 16px;
+  }
+
+  .navigation {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    order: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    top: -20px;
+  }
+
+  .navigation a {
+    color: #f5f4ff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    line-height: 1.2;
+    text-align: center;
+    transition: color 160ms ease;
+  }
+
+  .navigation a:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid #c24cf5;
+    outline-offset: 5px;
+    color: #c24cf5;
   }
 
   .ring {
+    right: 3%;
     top: 2%;
     width: 74px;
   }
@@ -183,13 +155,12 @@
     transform: rotate(-56deg);
   }
 
-  .navigation {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .navigation a {
-    font-size: 14px;
+  .cylinder {
+    display: block;
+    top: 64%;
+    left: 3%;
+    width: 96px;
+    transform: rotate(-1deg);
   }
 }
 
@@ -217,7 +188,7 @@
 
   .image {
     left: 50%;
-    width: 100%;
+    width: min(72%, 420px);
     height: auto;
   }
 
@@ -233,9 +204,8 @@
   }
 
   .navigation {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: end;
+    display: flex;
+    justify-content: space-between;
     padding-bottom: 12px;
   }
 
@@ -251,6 +221,7 @@
   }
 
   .disk {
+    display: block;
     top: 68%;
     right: 0;
     width: 128px;

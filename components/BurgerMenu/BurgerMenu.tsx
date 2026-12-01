@@ -2,10 +2,21 @@
 
 import Link from 'next/link';
 import styles from './BurgerMenu.module.css';
+import { useEffect } from 'react';
 
+const viberNumber = process.env.NEXT_PUBLIC_VIBER_NUMBER;
+const telegramUrl = process.env.NEXT_PUBLIC_TELEGRAM_URL;
 const socialLinks = [
-  { name: 'Viber', href: 'viber://chat?number=%2B380974614447', icon: 'icon-viber' },
-  { name: 'Telegram', href: 'https://t.me/', icon: 'icon-telegram' },
+  {
+    name: 'Viber',
+    href: `viber://chat?number=${encodeURIComponent(viberNumber ?? '')}`,
+    icon: 'icon-viber',
+  },
+  {
+    name: 'Telegram',
+    href: telegramUrl ?? '',
+    icon: 'icon-telegram',
+  },
 ];
 
 const mobileNavigation = [
@@ -16,32 +27,51 @@ const mobileNavigation = [
 ];
 
 type BurgerMenuProps = {
-  isOpen: boolean;
+  isMenuOpen: boolean;
   onClose: () => void;
 };
 
-export default function BurgerMenu({ isOpen, onClose }: BurgerMenuProps) {
-  if (!isOpen) return null;
+export default function BurgerMenu({ isMenuOpen, onClose }: BurgerMenuProps) {
+    useEffect(() => {
+      if (!isMenuOpen) return;
+
+      const handleEscape = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') onClose();
+      };
+
+      document.body.style.overflow = 'hidden';
+      document.addEventListener('keydown', handleEscape);
+
+      return () => {
+        document.removeEventListener('keydown', handleEscape);
+        document.body.style.overflow = '';
+      };
+    }, [isMenuOpen, onClose]);
 
   return (
     <div
       className={styles.mobileMenu}
       role="presentation"
-      onMouseDown={(event) => {
+      onMouseDown={event => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className={styles.mobileMenuPanel} role="dialog" aria-modal="true" aria-label="Мобільне меню">
-        <div className={styles.mobileMenuHeader}>
-          <Link className={styles.mobileMenuLogo} href="/" aria-label="Е-Сантехник — на главную">
-            Е-САНТЕХНіК
-          </Link>
-          <button className={styles.closeMenu} type="button" aria-label="Закрити меню" onClick={onClose}>
-            <svg aria-hidden="true">
-              <use href="/icon/symbol-defs.svg#icon-cancel" />
-            </svg>
-          </button>
-        </div>
+      <div
+        className={styles.mobileMenuPanel}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Мобільне меню"
+      >
+        <button
+          className={styles.closeMenu}
+          type="button"
+          aria-label="Закрити меню"
+          onClick={onClose}
+        >
+          <svg className={styles.closeMenuIcon} aria-hidden="true">
+            <use href="/icon/symbol-defs.svg#icon-cancel" />
+          </svg>
+        </button>
 
         <div className={styles.mobileMenuContacts}>
           <a className={styles.mobileMenuPhone} href="tel:+380974614447">
@@ -68,9 +98,9 @@ export default function BurgerMenu({ isOpen, onClose }: BurgerMenuProps) {
 
         <nav className={styles.mobileNavigation} aria-label="Мобільна навігація">
           {mobileNavigation.map(({ label, href }) => (
-            <a href={href} key={href} onClick={onClose}>
+            <Link href={href} key={href} onClick={onClose}>
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>
